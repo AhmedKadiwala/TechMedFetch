@@ -1,0 +1,161 @@
+{% extends 'research/base.html' %}
+
+{% block title %}Search Research Papers - TechMedFetch{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h2 class="card-title mb-0">
+                    <i class="fas fa-search me-2"></i>
+                    Research Paper Search
+                </h2>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-4">
+                    Search for research papers from technology and medicine fields (2000-present).
+                    Results are fetched live from PubMed, CrossRef, and arXiv databases.
+                </p>
+                
+                <form method="post" action="{% url 'research:search' %}" id="searchForm">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.topic.id_for_label }}" class="form-label">
+                            <i class="fas fa-lightbulb me-1"></i>Research Topic *
+                        </label>
+                        {{ form.topic }}
+                        {% if form.topic.help_text %}
+                            <div class="form-text">{{ form.topic.help_text }}</div>
+                        {% endif %}
+                        {% if form.topic.errors %}
+                            <div class="text-danger">
+                                {% for error in form.topic.errors %}{{ error }}{% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.date_from.id_for_label }}" class="form-label">
+                                <i class="fas fa-calendar-alt me-1"></i>From Date
+                            </label>
+                            {{ form.date_from }}
+                            {% if form.date_from.help_text %}
+                                <div class="form-text">{{ form.date_from.help_text }}</div>
+                            {% endif %}
+                            {% if form.date_from.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.date_from.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.date_to.id_for_label }}" class="form-label">
+                                <i class="fas fa-calendar-alt me-1"></i>To Date
+                            </label>
+                            {{ form.date_to }}
+                            {% if form.date_to.help_text %}
+                                <div class="form-text">{{ form.date_to.help_text }}</div>
+                            {% endif %}
+                            {% if form.date_to.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.date_to.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.max_results.id_for_label }}" class="form-label">
+                                <i class="fas fa-list-ol me-1"></i>Max Results
+                            </label>
+                            {{ form.max_results }}
+                            {% if form.max_results.help_text %}
+                                <div class="form-text">{{ form.max_results.help_text }}</div>
+                            {% endif %}
+                            {% if form.max_results.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.max_results.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.research_field.id_for_label }}" class="form-label">
+                                <i class="fas fa-filter me-1"></i>Research Field
+                            </label>
+                            {{ form.research_field }}
+                            {% if form.research_field.help_text %}
+                                <div class="form-text">{{ form.research_field.help_text }}</div>
+                            {% endif %}
+                            {% if form.research_field.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.research_field.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+                        </div>
+                    {% endif %}
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg" id="searchBtn">
+                            <i class="fas fa-search me-2"></i>
+                            Search Research Papers
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Info Cards -->
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-heartbeat fa-2x text-danger mb-2"></i>
+                        <h6 class="card-title">PubMed</h6>
+                        <p class="card-text small">Medical & life sciences research</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-laptop-code fa-2x text-primary mb-2"></i>
+                        <h6 class="card-title">CrossRef</h6>
+                        <p class="card-text small">Multi-disciplinary research</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-atom fa-2x text-success mb-2"></i>
+                        <h6 class="card-title">arXiv</h6>
+                        <p class="card-text small">Physics & computer science</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('searchForm').addEventListener('submit', function() {
+    const btn = document.getElementById('searchBtn');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Searching...';
+    btn.disabled = true;
+});
+</script>
+{% endblock %}

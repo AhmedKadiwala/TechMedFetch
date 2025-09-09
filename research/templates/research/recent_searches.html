@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Recent Searches</h2>
+<ul>
+  {% for s in searches %}
+    <li>
+      {{ s.topic }} ({{ s.research_field }}) 
+      – From: {{ s.date_from }} To: {{ s.date_to }}
+      <a href="{% url 'export_results' s.id 'csv' %}">Download CSV</a>
+    </li>
+  {% empty %}
+    <li>No recent searches found.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
