@@ -6,7 +6,7 @@
 
 A sophisticated Django web application that enables non-technical users to search, retrieve, and summarize research papers from multiple scientific databases in real-time.
 
-## 🌟 Features
+## 🌟 Features   
 
 - **Multi-Source Search**: Simultaneously query PubMed (medical), CrossRef (multi-disciplinary), and arXiv (technology) databases
 - **AI-Powered Summarization**: Automatically generate concise summaries of research paper abstracts
